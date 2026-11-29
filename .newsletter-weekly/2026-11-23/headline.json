@@ -1,0 +1,19 @@
+{
+  "lead": "Even the Best AI Agents Struggle with Everyday Life",
+  "subject": {
+    "en": "Test AI agents before trusting them with everyday tasks",
+    "ko": "일상 업무에 맡기기 전 AI 에이전트를 시험하라"
+  },
+  "tldr": {
+    "en": [
+      "ShellBench found leading AI agents failed more than a third of everyday tasks, and 15.7% of attempts broke at least one safety requirement.",
+      "Nvidia reportedly wants AI data centers near operational before backing projects, adding pressure to neoclouds facing construction delays and costly debt.",
+      "In more than 1,100 runs, teams of up to eight agents generally failed to beat one agent at matched token budgets, though they finished about six times faster."
+    ],
+    "ko": [
+      "1천만 건이 넘는 상호작용을 분석한 ShellBench에서 선도 AI 에이전트는 일상 과제의 3분의 1 이상에 실패했고, 시도 중 15.7%는 안전 요건을 하나 이상 어겼다.",
+      "Nvidia는 AI 데이터센터가 거의 가동 준비를 마칠 때까지 지원하지 않겠다는 입장인 것으로 알려져, 공사 지연과 고금리 부채에 시달리는 네오클라우드의 부담이 커졌다.",
+      "1,100회가 넘는 실험에서 같은 토큰 예산을 쓴 최대 8개 에이전트 팀은 대체로 단일 에이전트보다 높은 점수를 내지 못했지만, 작업은 약 6배 빨리 끝냈다."
+    ]
+  }
+}
