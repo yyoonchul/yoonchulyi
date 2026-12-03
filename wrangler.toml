@@ -49,6 +49,14 @@ namespace_id = "1001"
 limit = 5
 period = 60
 
+[[durable_objects.bindings]]
+name = "SUBSCRIBE_DAILY_LIMIT"
+class_name = "DailySubscriptionLimit"
+
+[[migrations]]
+tag = "subscription-daily-limit-v1"
+new_sqlite_classes = ["DailySubscriptionLimit"]
+
 # Password guessing is only expensive if we make it expensive.
 [[ratelimits]]
 name = "ADMIN_LIMITER"

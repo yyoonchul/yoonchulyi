@@ -1,5 +1,9 @@
 /// <reference types="@cloudflare/workers-types" />
 
+import type { DailySubscriptionLimit } from './subscription-limit';
+
+export { DailySubscriptionLimit } from './subscription-limit';
+
 /**
  * Subscription endpoints for the newsletter, plus the password gate on /admin/.
  *
@@ -21,6 +25,7 @@ interface Env {
   RESEND_TOPIC_NEWSLETTER: string;
   SUBSCRIBE_SECRET: string;
   SUBSCRIBE_LIMITER: RateLimit;
+  SUBSCRIBE_DAILY_LIMIT: DurableObjectNamespace<DailySubscriptionLimit>;
   ADMIN_PASSWORD: string;
   ADMIN_SECRET: string;
   ADMIN_LIMITER: RateLimit;
@@ -321,6 +326,14 @@ async function handleSubscribe(request: Request, env: Env): Promise<Response> {
   const { success } = await env.SUBSCRIBE_LIMITER.limit({ key: ip });
   if (!success) {
     return json({ error: 'Too many requests. Try again in a minute.' }, 429);
+  }
+
+  const ipKey = await sign(`daily-subscribe:${ip}`, env.SUBSCRIBE_SECRET);
+  const dailyLimit = await env.SUBSCRIBE_DAILY_LIMIT.getByName(ipKey).reserve();
+  if (!dailyLimit.allowed) {
+    const response = json({ error: 'Daily subscription request limit reached. Try again later.' }, 429);
+    response.headers.set('Retry-After', String(dailyLimit.retryAfter));
+    return response;
   }
 
   const token = await createToken({ email, language }, env.SUBSCRIBE_SECRET);
