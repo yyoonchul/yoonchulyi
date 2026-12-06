@@ -1,0 +1,19 @@
+{
+  "lead": "OpenAI Trails Internal Targets in Year-End Push to Increase Revenue",
+  "subject": {
+    "en": "OpenAI’s revenue stalls $50B below its year-end target",
+    "ko": "OpenAI, 연말 매출 목표에 20% 미달"
+  },
+  "tldr": {
+    "en": [
+      "OpenAI ended November at $50 billion in annualized revenue, nearly 20% below its internal fourth-quarter outlook.",
+      "Agents searching immutable event logs with SQL and FTS5 matched or beat specialized memory systems, with DolphinBench accuracy of 85.7% at $4.73.",
+      "Anthropic delayed training its next-generation model from November to January and plans a 14-day pause before frontier models support capability research."
+    ],
+    "ko": [
+      "OpenAI의 11월 기준 연환산 매출은 500억 달러로, 4분기 내부 전망보다 약 20% 낮았다.",
+      "변경되지 않는 사건 기록을 SQL과 FTS5로 검색한 에이전트는 DolphinBench에서 4.73달러로 85.7%를 기록해 전문 기억 시스템을 앞서거나 비슷한 성과를 냈다.",
+      "Anthropic은 차세대 모델 학습을 11월에서 2027년 1월로 미뤘고, 최첨단 모델이 능력 향상 연구에 쓰이기 전 14일간 대기하는 방안을 시험할 계획이다."
+    ]
+  }
+}
